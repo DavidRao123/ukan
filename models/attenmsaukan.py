@@ -352,9 +352,7 @@ class AttenMSA_UKAN(nn.Module):
             out = blk(out, H, W)
         out = self.norm4(out)
         out = out.reshape(B, H, W, -1).permute(0, 3, 1, 2).contiguous()
-        t5 = out
-
-        t5 = self.att_cab(t5)  
+        out = self.att_cab(out)
 
         ### DTokenized KAN Stage
         ## Stage 6
